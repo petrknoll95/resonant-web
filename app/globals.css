@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* Aeonik */
+@font-face {
+  font-family: "Aeonik";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("./fonts/Aeonik/woff2/Aeonik-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Aeonik";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/Aeonik/woff2/Aeonik-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Aeonik";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/Aeonik/woff2/Aeonik-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Aeonik Fono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/Aeonik Fono/woff2/AeonikFono-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Aeonik Fono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./fonts/Aeonik Fono/woff2/AeonikFono-Medium.woff2") format("woff2");
+}
+
+.theme-midnight {
+  --background: #0B0A0A;
+  --foreground: #ADCDDC;
+  --foreground-muted: #666666;
+  --accent: #00FFFF;
+}
+
+.theme-daylight {
+  --background: #EDF2F1;
+  --foreground: #0B0A0A;
+  --foreground-muted: #666666;
+  --accent: #0B0A0A;
+}
+
+.theme-sunlight {
+  --background: rgba(235, 245, 237, 1);
+  --foreground: #0B0A0A;
+  --foreground-muted: #666666;
+  --accent: #0B0A0A;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Aeonik", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Aeonik Fono", ui-monospace, monospace;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+h1 {
+  @apply text-7xl leading-[1em] tracking-tight;
+}
+
+h2 {
+  @apply text-5xl leading-[1em] tracking-tight;
+}
+
+h3 {
+  @apply text-3xl leading-[1.125em] tracking-tight;
+}
+
+h4 {
+  @apply text-2xl leading-snug;
+}
+
+h5 {
+  @apply text-xl leading-snug;
+}
+
+h6 {
+  @apply text-lg leading-normal;
+}
+
+.text-sm {
+  letter-spacing: -0.0125em;
+}
+.text-md {
+  letter-spacing: -0.0125em;
+}
+.text-lg {
+  letter-spacing: -0.0125em;
+}
+.text-xl, .text-2xl {
+  letter-spacing: -0.035em;
+}
+
+.text-eyebrow {
+  @apply text-xs uppercase tracking-widest font-semibold;
+}
+
+.theme-midnight,
+.theme-daylight,
+.theme-sunlight {
+  background-color: var(--background);
+  color: var(--foreground);
+  letter-spacing: -0.0125em;
+}
+
+.container {
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.section-wrapper {
+  @apply px-4 md:px-8 lg:px-12;
+}
