@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "@rive-app/react-canvas": "^4.27.0",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.34.3",
@@ -17,13 +18,17 @@
     "postcss": "^8.5.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "tweakpane": "^4.0.5"
+    "tweakpane": "^4.0.5",
+    "typeit-react": "^2.7.8",
+    "typewriter-effect": "^2.22.0",
+    "video.js": "^8.23.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/video.js": "^7.3.58",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4.2.0",

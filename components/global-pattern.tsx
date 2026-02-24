@@ -8,6 +8,7 @@ interface GlobalPatternProps {
   m?: number;
   n?: number;
   color?: string;
+  backgroundColor?: string;
 }
 
 const PI = Math.PI;
@@ -41,23 +42,45 @@ class Particle {
   }
 }
 
+// Helper to parse hex color to RGB
+function hexToRgb(hex: string): { r: number; g: number; b: number } {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16),
+      }
+    : { r: 0, g: 0, b: 0 };
+}
+
+// Helper to convert RGB to hex
+function rgbToHex(r: number, g: number, b: number): string {
+  return `#${Math.round(r).toString(16).padStart(2, "0")}${Math.round(g).toString(16).padStart(2, "0")}${Math.round(b).toString(16).padStart(2, "0")}`;
+}
+
 export function GlobalPattern({
   className = "",
   particleCount = 8000,
   m = 4,
   n = 5,
   color,
+  backgroundColor,
 }: GlobalPatternProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const targetMRef = useRef(m);
   const targetNRef = useRef(n);
+  const targetColorRef = useRef(color);
+  const targetBgColorRef = useRef(backgroundColor);
 
   // Update targets when props change
   useEffect(() => {
     targetMRef.current = m;
     targetNRef.current = n;
-  }, [m, n]);
+    targetColorRef.current = color;
+    targetBgColorRef.current = backgroundColor;
+  }, [m, n, color, backgroundColor]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -81,6 +104,12 @@ export function GlobalPattern({
     let currentM = targetMRef.current;
     let currentN = targetNRef.current;
     let vibrationIntensity = 1;
+
+    // Initialize current colors
+    const defaultColor = "#00FFFF";
+    const defaultBgColor = "#1a1a2e";
+    let currentColor = hexToRgb(targetColorRef.current || defaultColor);
+    let currentBgColor = hexToRgb(targetBgColorRef.current || defaultBgColor);
 
     let dpr = 1;
     let canvasWidth = 0;
@@ -115,10 +144,20 @@ export function GlobalPattern({
     const draw = () => {
       const targetM = targetMRef.current;
       const targetN = targetNRef.current;
+      const targetColor = hexToRgb(targetColorRef.current || defaultColor);
+      const targetBgColor = hexToRgb(targetBgColorRef.current || defaultBgColor);
 
       const isAnimating =
         Math.abs(currentM - targetM) > 0.01 ||
         Math.abs(currentN - targetN) > 0.01;
+
+      // Interpolate colors
+      currentColor.r += (targetColor.r - currentColor.r) * lerpSpeed;
+      currentColor.g += (targetColor.g - currentColor.g) * lerpSpeed;
+      currentColor.b += (targetColor.b - currentColor.b) * lerpSpeed;
+      currentBgColor.r += (targetBgColor.r - currentBgColor.r) * lerpSpeed;
+      currentBgColor.g += (targetBgColor.g - currentBgColor.g) * lerpSpeed;
+      currentBgColor.b += (targetBgColor.b - currentBgColor.b) * lerpSpeed;
 
       if (isAnimating) {
         currentM += (targetM - currentM) * lerpSpeed;
@@ -129,10 +168,12 @@ export function GlobalPattern({
         if (vibrationIntensity < 0.001) vibrationIntensity = 0;
       }
 
-      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      // Fill background
+      ctx.fillStyle = rgbToHex(currentBgColor.r, currentBgColor.g, currentBgColor.b);
+      ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-      const fillColor = color || getComputedStyle(canvas).getPropertyValue("--accent").trim() || "#00FFFF";
-      ctx.fillStyle = fillColor;
+      // Draw particles
+      ctx.fillStyle = rgbToHex(currentColor.r, currentColor.g, currentColor.b);
 
       ctx.beginPath();
       for (const particle of particles) {

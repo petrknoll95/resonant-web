@@ -17,7 +17,7 @@ This is a Next.js 16 marketing website for Resonant (AI agent deployment company
 ### Theming System
 
 The site uses a CSS custom property-based theming system with two themes:
-- `theme-midnight` - Dark theme (cyan accent on dark background)
+- `theme-terracotta` - Dark theme (cyan accent on dark background)
 - `theme-daylight` - Light theme (dark accent on light background)
 
 **How it works:**

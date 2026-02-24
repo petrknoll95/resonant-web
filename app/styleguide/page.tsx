@@ -3,10 +3,10 @@
 import { useState, useCallback } from "react";
 import { ThemeSwitcher } from "./theme-switcher";
 
-type Theme = "midnight" | "daylight";
+type Theme = "terracotta" | "daylight";
 
 export default function Styleguide() {
-  const [theme, setTheme] = useState<Theme>("midnight");
+  const [theme, setTheme] = useState<Theme>("terracotta");
 
   const handleThemeChange = useCallback((newTheme: Theme) => {
     setTheme(newTheme);

@@ -37,18 +37,21 @@
   src: url("./fonts/Aeonik Fono/woff2/AeonikFono-Medium.woff2") format("woff2");
 }
 
-.theme-midnight {
-  --background: #0B0A0A;
-  --foreground: #ADCDDC;
+.theme-terracotta {
+  --background: #171614;
+  --background-dark: #0B0A09;
+  --background-light: #201F1D;
+  --foreground: #EDF2F1;
   --foreground-muted: #666666;
-  --accent: #00FFFF;
+  --accent: #EDF2F1;
 }
 
 .theme-daylight {
-  --background: #EDF2F1;
-  --foreground: #0B0A0A;
+  --background: #F9FBFA;
+  --background-contrast: #EDF2F1;
+  --foreground: #171614;
   --foreground-muted: #666666;
-  --accent: #0B0A0A;
+  --accent: #171614;
 }
 
 .theme-sunlight {
@@ -60,6 +63,8 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-dark: var(--background-dark);
+  --color-background-light: var(--background-light);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -67,34 +72,14 @@
   --font-mono: "Aeonik Fono", ui-monospace, monospace;
 }
 
+.card-light {
+  @apply bg-foreground/2 border border-foreground/5 shadow-[0_0_2px_0_inset_var(--background)];
+}
+
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 400;
-}
-
-h1 {
-  @apply text-7xl leading-[1em] tracking-tight;
-}
-
-h2 {
-  @apply text-5xl leading-[1em] tracking-tight;
-}
-
-h3 {
-  @apply text-3xl leading-[1.125em] tracking-tight;
-}
-
-h4 {
-  @apply text-2xl leading-snug;
-}
-
-h5 {
-  @apply text-xl leading-snug;
-}
-
-h6 {
-  @apply text-lg leading-normal;
 }
 
 .text-sm {
@@ -106,24 +91,20 @@ h6 {
 .text-lg {
   letter-spacing: -0.0125em;
 }
-.text-xl, .text-2xl {
-  letter-spacing: -0.035em;
-}
 
 .text-eyebrow {
   @apply text-xs uppercase tracking-widest font-semibold;
 }
 
-.theme-midnight,
+.theme-terracotta,
 .theme-daylight,
 .theme-sunlight {
-  background-color: var(--background);
   color: var(--foreground);
   letter-spacing: -0.0125em;
 }
 
 .container {
-  max-width: 1360px;
+  max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
   width: 100%;
@@ -132,3 +113,153 @@ h6 {
 .section-wrapper {
   @apply px-4 md:px-8 lg:px-12;
 }
+
+section {
+  @apply bg-background;
+}
+
+/* Nav hover effect with anchor positioning
+-------------------------------------------------- */
+.nav-links {
+  position: relative;
+  isolation: isolate;
+}
+
+.nav-links::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  position-anchor: --nav-item;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  opacity: 0;
+  transition:
+    opacity 100ms ease,
+    inset 150ms ease;
+}
+
+.nav-link-item {
+  outline: none;
+}
+
+.nav-link-item:hover,
+.nav-link-item:focus-visible,
+.nav-link-item.dropdown-open {
+  anchor-name: --nav-item;
+}
+
+.nav-links:has(.nav-link-item:hover)::before,
+.nav-links:has(.nav-link-item:focus-visible)::before,
+.nav-links:has(.nav-link-item.dropdown-open)::before {
+  opacity: 1;
+}
+
+/* Dropdown menu items hover effect
+-------------------------------------------------- */
+.dropdown-menu-items {
+  position: relative;
+  isolation: isolate;
+}
+
+.dropdown-menu-items::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: var(--foreground);
+  opacity: 0;
+  border-radius: 0.75rem;
+  position-anchor: --menu-item;
+  inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+  transition:
+    opacity 100ms ease,
+    inset 150ms ease;
+}
+
+.dropdown-menu-item {
+  outline: none;
+}
+
+.dropdown-menu-item:hover,
+.dropdown-menu-item:focus-visible {
+  anchor-name: --menu-item;
+}
+
+.dropdown-menu-items:has(.dropdown-menu-item:hover)::before,
+.dropdown-menu-items:has(.dropdown-menu-item:focus-visible)::before {
+  opacity: 0.05;
+}
+
+/* Dropdown with animated backdrop blur
+   The parent must NOT animate opacity - instead we animate
+   the ::before (backdrop) and content separately via CSS
+-------------------------------------------------- */
+.dropdown-wrapper {
+  pointer-events: none;
+}
+
+.dropdown-wrapper[data-state="open"] {
+  pointer-events: auto;
+}
+
+.dropdown-card {
+  position: relative;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+.dropdown-wrapper[data-state="open"] .dropdown-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dropdown-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--background) 5%, gray 10%);
+  backdrop-filter: blur(24px);
+  border-radius: 1.5rem;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.dropdown-wrapper[data-state="open"] .dropdown-card::before {
+  opacity: 1;
+}
+
+/* Fallback for browsers without anchor support */
+@supports not (position-anchor: --nav-item) {
+  .nav-link-item:hover,
+  .nav-link-item:focus-visible,
+  .nav-link-item.dropdown-open {
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border-radius: 9999px;
+  }
+
+  .dropdown-menu-item:hover,
+  .dropdown-menu-item:focus-visible {
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    border-radius: 0.75rem;
+  }
+}
+
+/* Video.js - background video styling */
+.video-js {
+  width: 100% !important;
+  height: 100% !important;
+}
+.video-js .vjs-tech {
+  object-fit: cover;
+  width: 100% !important;
+  height: 100% !important;
+}
+.video-js .vjs-control-bar,
+.video-js .vjs-big-play-button,
+.video-js .vjs-loading-spinner {
+  display: none !important;
+}
+

@@ -42,7 +42,7 @@ const socialLinks = [
 
 export function GlobalFooter() {
   return (
-    <footer className="theme-midnight">
+    <footer className="theme-terracotta bg-background">
       <div className="section-wrapper">
         <div className="container py-16 md:py-24">
           {/* Main footer content */}

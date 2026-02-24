@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Pane } from "tweakpane";
 
-const THEMES = ["midnight", "daylight"] as const;
+const THEMES = ["terracotta", "daylight"] as const;
 type Theme = (typeof THEMES)[number];
 
 interface ThemeSwitcherProps {
@@ -13,7 +13,7 @@ interface ThemeSwitcherProps {
 
 export function ThemeSwitcher({
   onThemeChange,
-  initialTheme = "midnight",
+  initialTheme = "terracotta",
 }: ThemeSwitcherProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const paneRef = useRef<Pane | null>(null);
